@@ -396,11 +396,14 @@ if (words.length && media.length) {
 // it scrolls in and pauses once it's out, instead of all of them loading at once (the Record Day page has seven)
 // A card's videos are watched through the card: the home intro masks the card's inside (clip-path),
 // and a masked video counts as off screen, even once the mask is gone
-// Phones get the lighter copies (<source media>, "-phone.mp4"). A video picks its source when the page reaches it,
+// Phones get the lighter copies (<source media>, "-phone.mp4"); browsers that play HEVC (Safari, Chrome on Mac)
+// get the lighter ".hevc.mp4" copy of each, the rest the H.264 original (<source type>). A video picks its source when the page reaches it,
 // which can be before the phone's width is known: one that picked the wrong one picks again as it comes near,
 // not before (load() makes Safari fetch it at once, whatever its preload says)
 function pickSource(video) {
-  const right = [...video.querySelectorAll("source")].find((source) => !source.media || matchMedia(source.media).matches);
+  // the first source whose screen size fits and whose format this browser plays (the light HEVC copy where it can)
+  const right = [...video.querySelectorAll("source")].find((source) =>
+    (!source.media || matchMedia(source.media).matches) && (!source.type || video.canPlayType(source.type)));
   if (right && video.currentSrc !== right.src) video.load();
 }
 const nearScreen = new Set();

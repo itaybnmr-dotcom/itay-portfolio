@@ -16,3 +16,6 @@ IMG/Posters/*
 
 # The pictures before optimize-images.py shrank them to WebP; the site uses the copies next to the old ones
 originals/
+
+# The Instagram post (screenshots and the showreel), made from the site but not part of it
+instagram-post/

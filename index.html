@@ -147,7 +147,7 @@
   }
   </script>
   <link rel="icon" href="favicon.svg?v=12" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=194">
+  <link rel="stylesheet" href="styles.css?v=195">
   <!-- The fonts load right away, so a new page shows up already in its own type -->
   <link rel="preload" href="fonts/ABCDiatype-Medium-Trial.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="fonts/RecklessCondensedS-TRIAL-Light.woff" as="font" type="font/woff" crossorigin>
@@ -175,7 +175,7 @@
     }
   </script>
   <!-- "?v=": raise the number after changing a script or styles.css, so browsers drop their old saved copy -->
-  <script src="script.js?v=83" defer></script>
+  <script src="script.js?v=84" defer></script>
   <script src="home.js?v=42" defer></script>
 </head>
 <body class="home">
@@ -225,30 +225,31 @@
          to fill the screen while the others squash (styles.css "Works as an index of rows"). Phones: the cards, from the Figma phone frame -->
     <!-- #works holds both: on computers the grid (".tiles"), on phones the rows (".works") -->
     <div class="works-area" id="works">
-    <!-- Computers: the works as a grid of five, as drawn in Figma ("Home screen" 302:132) -->
+    <!-- Computers: the works as a grid of five, as drawn in Figma ("Home screen" 302:132).
+         Their videos load with the page (preload="auto"), so the opening's wipe brings in the video itself, not an empty board -->
     <div class="tiles">
       <a class="tile tile--reach" href="reach.html" data-cursor="More info">
-        <span class="tile__media"><video width="1920" height="1204" muted loop playsinline preload="none" data-play aria-hidden="true"><source src="IMG/Reach/web/site-sequence-phone.mp4" media="(max-width: 700px)"><source src="IMG/Reach/web/site-sequence.mp4"></video></span>
+        <span class="tile__media"><video width="1920" height="1204" muted loop playsinline preload="auto" data-play aria-hidden="true"><source src="IMG/Reach/web/site-sequence-phone.mp4" media="(max-width: 700px)"><source src="IMG/Reach/web/site-sequence.mp4"></video></span>
         <span class="tile__label"><span><span class="tile__no">no. 1</span> <span class="link-line">Reach
 (2026)</span></span><span><span class="link-line">ux-ui / Product / Interactive / Branding</span></span></span>
       </a>
       <a class="tile tile--museum" href="israel-museum.html" data-cursor="More info">
-        <span class="tile__media"><video width="1920" height="1178" muted loop playsinline preload="none" data-play aria-hidden="true"><source src="IMG/Israel-Museum-Index/web/showreel-phone.mp4" media="(max-width: 700px)"><source src="IMG/Israel-Museum-Index/web/showreel.mp4"></video></span>
+        <span class="tile__media"><video width="1920" height="1178" muted loop playsinline preload="auto" data-play aria-hidden="true"><source src="IMG/Israel-Museum-Index/web/showreel-phone.mp4" media="(max-width: 700px)"><source src="IMG/Israel-Museum-Index/web/showreel.mp4"></video></span>
         <span class="tile__label"><span><span class="tile__no">no. 2</span> <span class="link-line">Israel Museum Index
 (2026)</span></span><span><span class="link-line">Web / Layout / Interactive / Typography</span></span></span>
       </a>
       <a class="tile tile--record" href="record-day.html" data-cursor="More info">
-        <span class="tile__media"><video width="1920" height="1106" muted loop playsinline preload="none" data-play aria-hidden="true"><source src="IMG/Record-Day/web/train-station-phone.mp4" media="(max-width: 700px)"><source src="IMG/Record-Day/web/train-station.mp4"></video></span>
+        <span class="tile__media"><video width="1920" height="1106" muted loop playsinline preload="auto" data-play aria-hidden="true"><source src="IMG/Record-Day/web/train-station-phone.mp4" media="(max-width: 700px)"><source src="IMG/Record-Day/web/train-station.mp4"></video></span>
         <span class="tile__label"><span><span class="tile__no">no. 3</span> <span class="link-line">Record-Day
 (2026)</span></span><span><span class="link-line">Motion / Branding / Posters / IMG-Making</span></span></span>
       </a>
       <a class="tile tile--haven" href="haven.html" data-cursor="More info">
-        <span class="tile__media"><video width="1920" height="1080" muted loop playsinline preload="none" data-play aria-hidden="true"><source src="IMG/HAVEN/web/desktop-phone.mp4" media="(max-width: 700px)"><source src="IMG/HAVEN/web/desktop.mp4"></video></span>
+        <span class="tile__media"><video width="1920" height="1080" muted loop playsinline preload="auto" data-play aria-hidden="true"><source src="IMG/HAVEN/web/desktop-phone.mp4" media="(max-width: 700px)"><source src="IMG/HAVEN/web/desktop.mp4"></video></span>
         <span class="tile__label"><span><span class="tile__no">no. 4</span> <span class="link-line">HAVEN
 (2026)</span></span><span><span class="link-line">Motion / ux-ui / Interface</span></span></span>
       </a>
       <a class="tile tile--posters" href="posters.html" data-cursor="More info">
-        <span class="tile__media"><video width="1080" height="1350" muted loop playsinline preload="none" data-play aria-hidden="true"><source src="IMG/Posters/web/showreel-edited-phone.mp4" media="(max-width: 700px)"><source src="IMG/Posters/web/showreel-edited.mp4"></video></span>
+        <span class="tile__media"><video width="1080" height="1350" muted loop playsinline preload="auto" data-play aria-hidden="true"><source src="IMG/Posters/web/showreel-edited-phone.mp4" media="(max-width: 700px)"><source src="IMG/Posters/web/showreel-edited.mp4"></video></span>
         <span class="tile__label"><span><span class="tile__no">no. 5</span> <span class="link-line">Poster Archive
 (2023-2026)</span></span><span><span class="link-line">Posters / Typography / IMG-Making / Print<span class="tile__computer-only"> / Motion</span></span></span></span>
       </a>

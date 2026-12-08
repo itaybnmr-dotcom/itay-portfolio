@@ -421,6 +421,30 @@ const videoWatcher = new IntersectionObserver((entries) => entries.forEach(({ ta
 new Set([...document.querySelectorAll("video[data-play]")].map((video) => video.closest(".work") ?? video))
   .forEach((target) => videoWatcher.observe(target));
 
+// A video writes itself in (styles.css) once it's on screen and has a frame to show, so the wipe is seen.
+// Checked by its place on the screen, not an IntersectionObserver: the browser counts a video hidden by its
+// own clip-path as off screen, so it would never be shown. A tile or card is checked as a whole.
+function showVideo(video) {
+  const show = () => video.classList.add("is-shown");
+  if (video.readyState >= 2) show();
+  else video.addEventListener("loadeddata", show, { once: true });
+}
+const unshown = new Set([...document.querySelectorAll("video[data-play]")].map((video) => video.closest(".work, .tile") ?? video));
+let showFrame = null;
+function showOnScreen() {
+  showFrame = null;
+  unshown.forEach((target) => {
+    const box = target.getBoundingClientRect();
+    if (!box.width || box.bottom < innerHeight * 0.1 || box.top > innerHeight * 0.9) return; // hidden, or not on screen yet
+    unshown.delete(target);
+    (target.matches("video") ? [target] : target.querySelectorAll("video[data-play]")).forEach(showVideo);
+  });
+}
+const checkShown = () => { if (!showFrame) showFrame = requestAnimationFrame(showOnScreen); };
+addEventListener("scroll", checkShown, { passive: true });
+addEventListener("resize", checkShown);
+checkShown();
+
 // ===== Videos that didn't start =====
 // iPhone in Low Power Mode won't autoplay and shows a play button instead (hidden in styles.css):
 // the first touch anywhere starts the ones on screen

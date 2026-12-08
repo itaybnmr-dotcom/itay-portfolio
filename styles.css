@@ -1148,6 +1148,24 @@ video.process__media {
   to { clip-path: inset(0); }
 }
 
+/* Every video writes itself in the same way (left to right) once its first frame is there,
+   instead of blinking in (script.js adds .is-shown) */
+video[data-play] {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.2s var(--ease-in-out);
+}
+
+video[data-play].is-shown {
+  clip-path: inset(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  video[data-play] {
+    clip-path: none;
+    transition: none;
+  }
+}
+
 /* ===== Work cards ===== */
 /* Light cards (458 x 452 in Figma), three in a row, each with its project's colors
    for the circle that follows the mouse (and the sticker on touch screens) */

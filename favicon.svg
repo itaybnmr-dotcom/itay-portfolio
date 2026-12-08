@@ -1,9 +1,21 @@
-<!-- Tab icon: "IB" in Reckless Condensed Light, turned into shapes so it doesn't need the font.
-     The letters are half the square's height. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
-  <rect width="52" height="52" fill="#000"/>
-  <g fill="#fff" transform="translate(11.949 39.000) scale(0.03892 -0.03892)">
-    <path transform="translate(0 0)" d="M29 0H224V27C172 32 152 49 152 98V570C152 620 172 636 224 641V668H29V641C82 636 102 620 102 570V98C102 49 82 32 29 27Z"/>
-    <path transform="translate(224 0)" d="M29 0H267C385 0 469 73 469 178C469 267 402 334 298 349C380 368 430 432 430 507C430 610 355 668 241 668H29V641C82 636 102 620 102 570V98C102 49 82 32 29 27ZM216 30C171 30 152 48 152 98V332H246C350 332 411 274 411 178C411 84 348 30 261 30ZM152 362V638H230C320 638 375 590 375 505C375 418 321 362 245 362Z"/>
+<!-- Tab icon: the spark from the home page's headline ("Hi, I'm ✳"), turned around exactly as the page shows it, on no background.
+     Black on a light browser, white on a dark one, so it shows on both.
+     The square fits the spark's lines (IMG/spark.svg) with nothing to spare, so it fills the tab. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2.6 -13.6 89.4 89.4">
+  <style>
+    g { stroke: #000; }
+    @media (prefers-color-scheme: dark) { g { stroke: #fff; } }
+  </style>
+  <g stroke-width="6" fill="none" transform="rotate(180 42.1 31.1)"><!-- turned around, like on the site (.hero__spark: rotate 180deg) -->
+    <path d="M65.9377 34.5629L67.4747 6.17014"/>
+    <path d="M66.8739 33.0118L83.5442 17.2742"/>
+    <path d="M62.2218 34.6586L49.2005 1.0848"/>
+    <path d="M64.2022 40.3152L24.5919 6.67698"/>
+    <path d="M68.1952 38.1381L0.568543 26.67"/>
+    <path d="M83.6888 42.4999L66.7533 36.1768"/>
+    <path d="M76.3959 60.8568L66.0573 36.7158"/>
+    <path d="M60.424 60.7351L62.6409 35.7355"/>
+    <path d="M34.9519 57.2712L66.4683 33.1525"/>
+    <path d="M0.535078 47.7421L67.0633 35.6828"/>
   </g>
 </svg>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Every page, for Google (Search Console → Sitemaps). Add a page here when one is added to the site. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.itaybenmayor.com/</loc></url>
+  <url><loc>https://www.itaybenmayor.com/about.html</loc></url>
+  <url><loc>https://www.itaybenmayor.com/reach.html</loc></url>
+  <url><loc>https://www.itaybenmayor.com/israel-museum.html</loc></url>
+  <url><loc>https://www.itaybenmayor.com/record-day.html</loc></url>
+  <url><loc>https://www.itaybenmayor.com/haven.html</loc></url>
+  <url><loc>https://www.itaybenmayor.com/posters.html</loc></url>
+  <url><loc>https://www.itaybenmayor.com/wip.html</loc></url>
+</urlset>

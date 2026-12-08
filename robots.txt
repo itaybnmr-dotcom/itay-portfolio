@@ -1,0 +1,5 @@
+# Every search engine may read the whole site
+User-agent: *
+Allow: /
+
+Sitemap: https://www.itaybenmayor.com/sitemap.xml

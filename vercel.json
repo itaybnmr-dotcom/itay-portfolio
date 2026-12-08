@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "itaybenma.vercel.app" }],
+      "destination": "https://www.itaybenmayor.com/:path*",
+      "permanent": true
+    }
+  ]
+}

@@ -414,7 +414,8 @@ const videoWatcher = new IntersectionObserver((entries) => entries.forEach(({ ta
     if (isIntersecting) {
       nearScreen.add(video);
       pickSource(video);
-      if (!glide) video.play().catch(() => {}); // mid-glide: it starts once the page stops (glideTo)
+      // mid-glide: it starts once the page stops (glideTo); a project page's first video waits until it has risen in (reach.js)
+      if (!glide && !("wait" in video.dataset)) video.play().catch(() => {});
     } else {
       nearScreen.delete(video);
       video.pause();
@@ -427,7 +428,7 @@ new Set([...document.querySelectorAll("video[data-play]")].map((video) => video.
 // ===== Videos that didn't start =====
 // iPhone in Low Power Mode won't autoplay and shows a play button instead (hidden in styles.css):
 // the first touch anywhere starts the ones on screen
-const playAll = () => nearScreen.forEach((video) => video.paused && video.play().catch(() => {}));
+const playAll = () => nearScreen.forEach((video) => video.paused && !("wait" in video.dataset) && video.play().catch(() => {}));
 addEventListener("touchend", playAll, { once: true });
 addEventListener("click", playAll, { once: true });
 

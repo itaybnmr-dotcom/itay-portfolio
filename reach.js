@@ -80,6 +80,22 @@ function replayStrip() {
   root.offsetHeight; // the browser takes in that it's gone, so putting it back starts it over
   root.classList.add("title-intro");
 }
+// The page's first picture rises in (styles.css) with the title, once the fonts are in. If it's a video it holds
+// still until it's up (data-wait, which script.js respects), loading its first frame meanwhile, then plays
+const risers = document.querySelectorAll("[data-rise]");
+if (root.classList.contains("title-intro")) {
+  risers.forEach((media) => {
+    if (!media.matches("video")) return;
+    media.dataset.wait = "";
+    media.preload = "auto";
+    media.addEventListener("transitionend", () => {
+      delete media.dataset.wait;
+      media.play().catch(() => {});
+    }, { once: true });
+  });
+}
+document.fonts.ready.then(() => risers.forEach((media) => media.classList.add("is-risen")));
+
 addEventListener("pagereveal", replayStrip);
 addEventListener("pageshow", (event) => event.persisted && replayStrip());
 // HAVEN has no subtitle: then there are no letters to move

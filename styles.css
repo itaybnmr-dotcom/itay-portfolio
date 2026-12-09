@@ -1069,6 +1069,19 @@ video.process__media {
   animation: word-drop 0.9s var(--ease) var(--d) both;
 }
 
+/* The page's first picture (data-rise) rises in like the reference: revealed from its bottom edge up, on the
+   title's ease, together with the title as the page opens (reach.js adds .is-risen); a video starts playing once
+   it's up. Hidden from the first draw (.title-intro is set in the page's head), and with no transition on the
+   way back, so starting the strip over (pagereveal) hides it at once instead of showing it first */
+.title-intro [data-rise] {
+  clip-path: inset(100% 0 0 0);
+}
+
+.title-intro [data-rise].is-risen {
+  clip-path: inset(0);
+  transition: clip-path 0.9s var(--ease);
+}
+
 /* The texts' words: each rises from just below its own spot and cuts itself off at it as it goes
    (the cut moves up with the word), so the lines keep their spacing */
 .intro__rise {
@@ -1091,8 +1104,11 @@ video.process__media {
 }
 
 /* Then everything else writes itself in, left to right, one after another */
+/* The timings (--rest, --last, --type-gap) come from home.js / about.js, which run after the page is first drawn:
+   each has a fallback, so the animation (and its hidden first frame) is there from that first draw. Without one,
+   the delay is invalid until the script runs, the animation is dropped, and these blink in before the opening */
 .intro :is(.top-bar, .hero__spark, .tile, .work__row, .work__frame, .work__info, .about-story__globe, .footer) {
-  animation: write-in 1.2s var(--ease-in-out) calc(var(--rest) + 900ms + var(--n, 0) * 150ms) both;
+  animation: write-in 1.2s var(--ease-in-out) calc(var(--rest, 0ms) + 900ms + var(--n, 0) * 150ms) both;
 }
 
 /* The About page: the top bar is already there from the start, only the page under it plays in */
@@ -1122,7 +1138,7 @@ video.process__media {
 .intro .footer { --n: 3; }
 /* "Works ↓" writes itself in last, once everything else is in (home.js sets --last) */
 .intro .hero__works {
-  animation: write-in 1.2s var(--ease-in-out) calc(var(--rest) + 900ms + var(--last)) both;
+  animation: write-in 1.2s var(--ease-in-out) calc(var(--rest, 0ms) + 900ms + var(--last, 0ms)) both;
 }
 /* The cards' insides, not the cards: clipping a card would cut its sticker, which sits over its edge */
 .intro :is(.tile, .work__row, .work__frame, .work__info) { --n: 3; }
@@ -1131,8 +1147,8 @@ video.process__media {
    first as a solid block for a moment, like a cursor, then as itself */
 .intro .intro__key {
   animation:
-    key-show 0s calc(var(--rest) + 900ms + var(--k) * var(--type-gap)) both,
-    key-block var(--type-gap) steps(1, end) calc(var(--rest) + 900ms + var(--k) * var(--type-gap));
+    key-show 0s calc(var(--rest, 0ms) + 900ms + var(--k) * var(--type-gap, 0ms)) both,
+    key-block var(--type-gap, 0ms) steps(1, end) calc(var(--rest, 0ms) + 900ms + var(--k) * var(--type-gap, 0ms));
 }
 
 @keyframes key-show {
@@ -3314,6 +3330,12 @@ video::-webkit-media-controls {
   display: inline-block;
   transform: translateY(110%);
   transition: transform 0.9s var(--ease) calc(var(--i) * 90ms);
+}
+
+/* Until about.js has split the line into its words (it then labels the line), it stays hidden,
+   so it doesn't show whole for a moment before rising in */
+.about-story__rise:not([aria-label]) {
+  visibility: hidden;
 }
 
 .about-story__rise.is-in .about-story__word > span {
